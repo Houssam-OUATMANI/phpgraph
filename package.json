@@ -1,0 +1,95 @@
+{
+  "name": "php-graph",
+  "displayName": "PHP Graph",
+  "description": "Explore PHP class, interface, trait, and enum relationships as UML diagrams.",
+  "version": "1.0.0",
+  "publisher": "phpgraph",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Houssam-OUATMANI/phpgraph.git"
+  },
+  "homepage": "https://github.com/Houssam-OUATMANI/phpgraph#readme",
+  "bugs": {
+    "url": "https://github.com/Houssam-OUATMANI/phpgraph/issues"
+  },
+
+ 
+  "keywords": [
+    "php",
+    "uml",
+    "diagram",
+    "class diagram",
+    "visualization",
+    "architecture"
+  ],
+  "type": "module",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onCommand:phpGraph.showDiagram",
+    "onCommand:phpGraph.showFileDiagram"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "phpGraph.showDiagram",
+        "title": "PHP Graph: Show Project Diagram"
+      },
+      {
+        "command": "phpGraph.showFileDiagram",
+        "title": "PHP Graph: Show File Diagram"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "phpGraph.showFileDiagram",
+          "when": "resourceLangId == php",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "phpGraph.showFileDiagram",
+          "when": "resourceExtname == .php",
+          "group": "navigation"
+        },
+        {
+          "command": "phpGraph.showDiagram",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "bunx tsc --noEmit",
+    "build": "bun esbuild.config.mjs",
+    "vscode:prepublish": "bun run build",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.4",
+    "@dagrejs/graphlib": "^4.0.8",
+    "php-parser": "^3.1.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^22.15.30",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "lodash": "^4.18.1",
+    "lodash-es": "^4.18.1"
+  }
+}

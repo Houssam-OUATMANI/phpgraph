@@ -3,7 +3,7 @@
   "displayName": "PHP Graph",
   "description": "Explore PHP class, interface, trait, and enum relationships as UML diagrams.",
   "version": "1.0.0",
-  "publisher": "phpgraph",
+  "publisher": "houssam-ouatmani",
   "license": "MIT",
   "icon": "images/icon.png",
   "repository": {
